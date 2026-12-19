@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0e0c">
+  <meta name="description" content="Doom Watch — سینمای آنلاین با سالن‌های خصوصی تماشا">
+  <title>Doom Watch | سینمای آنلاین</title>
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/vendor/lucide.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+  <header class="container header between">
+    <a href="#home" class="brand" data-page="home" aria-label="Doom Watch خانه">
+      <span class="brand-icon"><i data-lucide="hexagon"></i></span>
+      <span class="brand-name" dir="ltr">DOOM<small>WATCH</small></span>
+    </a>
+
+    <nav aria-label="ناوبری اصلی">
+      <a href="#home" class="active" data-page="home">خانه</a>
+      <a href="#rooms" data-page="home" data-scroll="rooms">سالن تماشا</a>
+      <a href="#articles" data-page="home" data-scroll="articles">مقالات و سرگرمی</a>
+      <a href="#rules" data-page="home" data-scroll="rules">قوانین</a>
+    </nav>
+
+    <div class="flex header-actions">
+      <button class="btn icon-btn" id="themeButton" aria-label="تغییر حالت تاریک و روشن" title="تغییر تم">
+        <i data-lucide="sun"></i>
+      </button>
+      <button class="btn" id="authButton" data-page="login">
+        <i data-lucide="user-round"></i><span>ورود</span>
+      </button>
+      <button class="btn small" id="logoutButton" hidden>خروج</button>
+    </div>
+  </header>
+
+  <main id="homePage">
+    <section class="hero" id="home">
+      <img class="hero-art" id="heroArt" src="/assets/images/hero.jpg" alt="نمای نزدیک چشم‌های دکتر دووم">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <span class="badge">شب کمیک / شماره ۰۱</span>
+        <h1>دکتر دووم</h1>
+        <div class="mono hero-kicker">DOCTOR DOOM &nbsp; / &nbsp; COMIC NIGHT</div>
+        <p class="hero-desc">
+          این‌بار تاریکی را با هم تماشا می‌کنیم.<br>
+          یک شب کمیک، یک پرده و یک سالن آنلاین.
+        </p>
+        <div class="flex hero-actions">
+          <a class="btn primary" href="https://t.me/the11chariot" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="send"></i> خرید از تلگرام
+          </a>
+          <button class="btn" id="heroTrailer">
+            <i data-lucide="play"></i> تریلر رایگان <span class="btn-note">۱۵ دقیقه</span>
+          </button>
+        </div>
+      </div>
+      <button class="frame mono" id="frameButton" aria-label="تغییر تصویر پس‌زمینه">FRAME 01 / 04</button>
+    </section>
+
+    <section class="container room-picker panel" id="rooms" aria-labelledby="roomTitle">
+      <div class="room-intro">
+        <div class="eyebrow">سالن اختصاصی</div>
+        <h3 id="roomTitle">چطور تماشا می‌کنی؟</h3>
+        <p class="muted">بدون نوبت‌دهی؛ با لینک دعوت وارد شوید.</p>
+      </div>
+      <div class="mode-grid" role="group" aria-label="حالت تماشا">
+        <button class="mode selected" data-mode="1" aria-pressed="true">
+          <strong>تک‌نفره</strong><small>تماشای خصوصی</small>
+        </button>
+        <button class="mode" data-mode="2" aria-pressed="false">
+          <strong>دونفره</strong><small>همراه چت متنی</small>
+        </button>
+        <button class="mode" data-mode="4" aria-pressed="false">
+          <strong>چهارنفره</strong><small>چت متنی و صوتی</small>
+        </button>
+      </div>
+      <button class="btn primary" id="enterRoom">ورود به سالن <i data-lucide="arrow-left"></i></button>
+    </section>
+
+    <section class="container section" id="articles">
+      <div class="section-heading">
+        <div class="between">
+          <span class="eyebrow">مقالات و سرگرمی</span>
+          <span class="mono accent">01 / THE COMIC FILE</span>
+        </div>
+        <h2>پشت ماسک چه خبر است؟</h2>
+        <p class="muted section-description">سه قاب از یک شب کمیک</p>
+      </div>
+      <div class="cards">
+        <article class="card panel coming-card" data-coming="شخصیت‌نامه پشت نقاب دووم به‌زودی کامل می‌شود.">
+          <div class="card-image"><img src="/assets/images/mask.jpg" alt="ماسک دکتر دووم" loading="lazy" decoding="async"><span class="card-index">01</span></div>
+          <div class="card-body"><span class="eyebrow">شخصیت‌نامه</span><h3>پشت نقاب دووم</h3></div>
+        </article>
+        <article class="card panel coming-card" data-coming="گالری قاب‌های جهان کمیک به‌زودی بازنویسی می‌شود.">
+          <div class="card-image"><img src="/assets/images/comic.jpg" alt="تصویر ترکیبی کمیک" loading="lazy" decoding="async"><span class="card-index">02</span></div>
+          <div class="card-body"><span class="eyebrow">گالری کمیک</span><h3>قاب‌های جهان کمیک</h3></div>
+        </article>
+        <article class="card panel coming-card" data-coming="دفتر تصویر چشمانی از آخرالزمان به‌زودی منتشر می‌شود.">
+          <div class="card-image"><img src="/assets/images/skull.jpg" alt="تصویر هنری اسکلت" loading="lazy" decoding="async"><span class="card-index">03</span></div>
+          <div class="card-body"><span class="eyebrow">دفتر تصویر</span><h3>چشمانی از آخرالزمان</h3></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section" id="rules">
+      <div class="between section-heading">
+        <span class="eyebrow">راهنمای سالن</span><span class="mono accent">02 / HOUSE NOTES</span>
+      </div>
+      <div class="notes">
+        <article class="panel note-card">
+          <h3>قوانین سالن</h3><p>برای اینکه تماشا برای همه لذت‌بخش باشد.</p>
+          <ol class="rules">
+            <li>داستان فیلم را در چت لو ندهید.</li>
+            <li>به سایر اعضای سالن احترام بگذارید.</li>
+            <li>اطلاعات حساب کاربری خود را منتشر نکنید.</li>
+          </ol>
+        </article>
+        <article class="panel note-card support-card">
+          <h3>پشتیبانی</h3>
+          <p>برای خرید اشتراک، بازیابی رمز عبور یا گزارش مشکل با پشتیبانی در ارتباط باشید.</p>
+          <a class="btn primary" href="https://t.me/the11chariot" target="_blank" rel="noopener noreferrer"><i data-lucide="send"></i> @the11chariot</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <main id="loginPage" class="container page" hidden>
+    <div class="between page-title">
+      <h2>پیش از ورود به سالن</h2><span class="mono accent">DOOM WATCH / ACCESS</span>
+    </div>
+    <div class="login-grid">
+      <form class="panel login-form" id="loginForm">
+        <span class="eyebrow">حساب کاربری / Doom Watch</span>
+        <h2>به سالن خوش آمدید</h2>
+        <p class="muted">نام کاربری و رمزی را وارد کنید که از تلگرام دریافت کرده‌اید.</p>
+        <div id="loginError" class="form-error" role="alert" hidden></div>
+        <div class="field">
+          <label for="username">نام کاربری</label>
+          <input class="input" id="username" name="username" autocomplete="username" dir="ltr" placeholder="Username" minlength="3" maxlength="32" required>
+        </div>
+        <div class="field">
+          <label for="password">رمز عبور</label>
+          <div class="password">
+            <input class="input" type="password" id="password" name="password" autocomplete="current-password" dir="ltr" placeholder="Password" minlength="6" maxlength="128" required>
+            <button type="button" id="showPassword" aria-label="نمایش رمز عبور"><i data-lucide="eye"></i></button>
+          </div>
+        </div>
+        <button class="btn primary full login-submit" type="submit" id="loginSubmit">ورود به سالن <i data-lucide="arrow-left"></i></button>
+        <a href="https://t.me/the11chariot" target="_blank" rel="noopener noreferrer" class="accent support-link">رمز عبور را فراموش کرده‌اید؟ @the11chariot</a>
+        <div class="notice">ورود با نام کاربری و رمز دستی انجام می‌شود؛ بدون شماره موبایل یا کد یک‌بارمصرف.</div>
+        <div class="demo-hint" id="demoHint" hidden>حساب نمایشی محلی: <bdi dir="ltr">demo / Doom123!</bdi></div>
+        <button type="button" class="btn full secondary-preview" id="previewTrailer"><i data-lucide="play"></i> تماشای تریلر رایگان</button>
+        <button type="button" class="btn small back-home" data-page="home"><i data-lucide="arrow-right"></i> بازگشت به خانه</button>
+      </form>
+      <article class="panel trailer-card">
+        <div class="preview-art">
+          <img src="/assets/images/hero.jpg" alt="پیش‌نمایش تریلر دکتر دووم">
+          <button class="play-circle" id="trailerPlay" aria-label="پخش تریلر رایگان"><i data-lucide="play"></i></button>
+          <span class="preview-label mono">FREE PREVIEW</span>
+        </div>
+        <div class="between trailer-meta">
+          <div><div class="eyebrow">پیش‌نمایش رایگان</div><h3>دکتر دووم</h3></div><span class="mono muted">15:00</span>
+        </div>
+        <p class="muted trailer-description">۱۵ دقیقه برای بررسی کیفیت تصویر و صدا؛ بدون نیاز به ورود.</p>
+      </article>
+    </div>
+  </main>
+
+  <main id="watchPage" class="container page" hidden>
+    <div class="between page-title watch-heading">
+      <div><span class="gold" id="watchMode">سالن اختصاصی</span><h2>دکتر دووم</h2><p class="muted" id="watchSubtitle">آماده تماشای خصوصی</p></div>
+      <div class="flex watch-actions">
+        <span class="badge" id="watchStatus">آماده پخش</span>
+        <button class="btn small" id="inviteButton" hidden><i data-lucide="link"></i> دعوت دوستان</button>
+        <button class="btn small" id="backHome"><i data-lucide="arrow-right"></i> بازگشت</button>
+      </div>
+    </div>
+
+    <div class="watch-layout no-chat" id="watchLayout">
+      <section class="player panel" id="player" aria-label="پلیر فیلم">
+        <div class="screen" id="screen">
+          <video id="video" playsinline preload="metadata" poster="/assets/images/cinema.jpg">
+            <track id="faTrack" kind="subtitles" srclang="fa" label="فارسی" src="/assets/subtitles/fa.vtt" default>
+          </video>
+          <div class="curtain left" aria-hidden="true"><span class="curtain-mark mono">DOOM<br>WATCH</span></div>
+          <div class="curtain right" aria-hidden="true"><span class="curtain-mark mono">COMIC<br>NIGHT</span></div>
+          <button class="play-circle start-film" id="startFilm" aria-label="شروع فیلم"><i data-lucide="play"></i><span>شروع تماشا</span></button>
+          <span class="quality mono" id="quality">HD</span>
+          <aside class="ad" id="ad" hidden><small>تبلیغات</small><div>تجربه‌ای متفاوت با Doom Watch</div><a href="https://t.me/the11chariot" target="_blank" rel="noopener noreferrer">دیدن پیشنهاد</a></aside>
+          <div class="player-error" id="playerError" hidden></div>
+        </div>
+        <div class="controls">
+          <input type="range" class="progress" id="progress" min="0" max="100" step="0.1" value="0" aria-label="موقعیت پخش">
+          <div class="between controls-row">
+            <div class="flex">
+              <button class="control" id="playToggle" aria-label="پخش یا توقف"><i data-lucide="play"></i></button>
+              <button class="control" id="muteToggle" aria-label="قطع یا وصل صدا"><i data-lucide="volume-2"></i></button>
+              <span class="mono" id="timeDisplay">00:00 / 00:00</span>
+            </div>
+            <div class="flex player-buttons" dir="rtl">
+              <button class="btn small" id="showChat" hidden><i data-lucide="message-square"></i> گپ</button>
+              <button class="btn small" id="subtitleToggle"><i data-lucide="captions"></i> زیرنویس</button>
+              <button class="btn small" id="fullscreen"><i data-lucide="maximize"></i> تمام‌صفحه</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="chat panel" id="chatPanel" hidden>
+        <div class="between chat-head"><div><h3>گپ زنده</h3><small class="accent" id="chatPresence">اتاق در دسترس</small></div><button class="btn small" id="closeChat"><i data-lucide="x"></i> بستن</button></div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <form class="chat-input" id="chatForm"><input class="input" id="chatInput" placeholder="پیامی بنویسید..." maxlength="500" required><button class="btn primary icon-btn" aria-label="ارسال پیام"><i data-lucide="send"></i></button></form>
+      </aside>
+    </div>
+    <div id="remoteAudio" class="remote-audio" aria-hidden="true"></div>
+
+    <section class="settings panel between">
+      <div><strong>تنظیمات تماشا</strong><p class="muted" id="settingsDescription">تنظیمات نمایش زیرنویس</p></div>
+      <div class="settings-controls">
+        <label class="setting-item" for="subtitleLanguage"><span class="muted">زبان زیرنویس</span><select class="input" id="subtitleLanguage"><option value="off">خاموش</option><option value="fa" selected>فارسی</option></select></label>
+        <div class="setting-item subtitle-size"><span class="muted">اندازه زیرنویس</span><div class="flex"><button class="btn small" data-subtitle-step="10" aria-label="افزایش اندازه زیرنویس">+</button><span class="accent" id="subtitleSize">100%</span><button class="btn small" data-subtitle-step="-10" aria-label="کاهش اندازه زیرنویس">−</button></div></div>
+        <button class="btn" id="microphone" hidden><i data-lucide="mic-off"></i> آزمایش میکروفون</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer between">
+    <div class="brand"><span class="brand-icon"><i data-lucide="hexagon"></i></span><span class="brand-name" dir="ltr">DOOM<small>WATCH</small></span></div>
+    <a href="https://t.me/the11chariot" target="_blank" rel="noopener noreferrer">پشتیبانی تلگرام</a>
+    <span class="mono">DOOM WATCH / ONLINE CINEMA</span>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/assets/js/app.js"></script>
+</body>
+</html>
